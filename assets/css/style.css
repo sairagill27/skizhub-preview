@@ -1,0 +1,580 @@
+/* ==========================================================
+   SKizHub - Custom styles (header, hero, stats card, cards, footer)
+   Bootstrap 5 does most of the work. This file adds the
+   brand colors and a few small touches.
+   ========================================================== */
+
+/* ---------- 1. Brand colors (change colors here only) ---------- */
+:root {
+    --skiz-navy: #082B5B;
+    --skiz-royal: #164A91;
+    --skiz-gold: #D9A514;
+    --skiz-gold-dark: #946D08;
+    /* dark yellow used when the mouse touches a menu link */
+    --skiz-light: #F5F7FA;
+    --skiz-charcoal: #263548;
+    --skiz-cream: #FFF8E1;
+    /* yellow shade used on the cards */
+
+    /* Tell Bootstrap to use our colors */
+    --bs-primary: #082B5B;
+    --bs-primary-rgb: 8, 43, 91;
+    --bs-body-color: #263548;
+    --bs-link-color: #164A91;
+    --bs-link-color-rgb: 22, 74, 145;
+}
+
+body {
+    font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
+}
+
+/* Helper classes for brand colors */
+.text-gold {
+    color: var(--skiz-gold) !important;
+}
+
+.text-navy {
+    color: var(--skiz-navy) !important;
+}
+
+.bg-navy {
+    background: var(--skiz-navy) !important;
+}
+
+.bg-gold {
+    background: var(--skiz-gold) !important;
+}
+
+/* ---------- 2. Gold button (navy text is easier to read than white) ---------- */
+.btn-gold {
+    background: var(--skiz-gold);
+    border-color: var(--skiz-gold);
+    color: var(--skiz-navy);
+    font-weight: 600;
+}
+
+.btn-gold:hover {
+    background: #b98a0b;
+    border-color: #b98a0b;
+    color: #fff;
+}
+
+/* ---------- 3. Menu: gold line under the active or hovered link ---------- */
+.navbar .nav-link {
+    color: var(--skiz-navy);
+    border-bottom: 3px solid transparent;
+    margin: 0 .35rem;
+}
+
+.navbar .nav-link:hover,
+.navbar .nav-link:focus,
+.navbar .nav-link.active {
+    color: var(--skiz-gold-dark);
+    border-bottom-color: var(--skiz-gold);
+}
+
+/* Header logo: 72px tall on phones, 95px on laptops and desktops */
+.brand-logo {
+    height: 72px;
+    width: auto;
+}
+
+@media (min-width: 992px) {
+    .brand-logo {
+        height: 95px;
+    }
+}
+
+/* ---------- 4. Hero section ---------- */
+.hero {
+    /* HERO SIZE: never smaller than 440px, never bigger than 580px,
+       and in between it follows the screen height (60vh). */
+    min-height: clamp(440px, 60vh, 580px);
+
+    /* Dark blue only behind the text on the left. It fades out by 60% of the
+       width, so the right side of the photo is clear. */
+    background:
+        linear-gradient(90deg,
+            rgba(8, 43, 91, .93) 0%,
+            rgba(8, 43, 91, .82) 32%,
+            rgba(8, 43, 91, .35) 48%,
+            rgba(8, 43, 91, 0) 60%),
+        /* cover = photo always fills the hero without stretching.
+           "center 20%" = which part of the photo stays visible. */
+        url("../images/hero.png") center 20% / cover no-repeat;
+    background-color: var(--skiz-navy);
+}
+
+/* On tablets and phones the text covers the whole photo,
+   so use a soft even layer to keep the text readable */
+@media (max-width: 991.98px) {
+    .hero {
+        background:
+            linear-gradient(rgba(8, 43, 91, .75), rgba(8, 43, 91, .75)),
+            url("../images/hero.png") center 20% / cover no-repeat;
+        background-color: var(--skiz-navy);
+    }
+}
+
+/* Small pill label above the heading */
+.hero-pill {
+    background: rgba(8, 43, 91, .55);
+    font-size: .95rem;
+    white-space: normal;
+    text-align: left;
+}
+
+/* Main heading (three lines) - the size follows the screen width */
+.hero h1 {
+    font-size: clamp(2.2rem, 3.8vw, 3.4rem);
+    line-height: 1.1;
+}
+
+/* Paragraph under the heading */
+.hero-lead {
+    max-width: 520px;
+    font-size: 1.15rem;
+    font-weight: 500;
+    line-height: 1.6;
+    color: #fff;
+}
+
+/* Soft shadow so white text stays clear on top of the photo */
+.hero h1,
+.hero-lead {
+    text-shadow: 0 1px 6px rgba(0, 0, 0, .6);
+}
+
+/* ---------- 5. Stats section (its own band directly under the hero) ---------- */
+
+/* Light gray band behind the card, with a thin gold line on top */
+.stats-section {
+    background: var(--skiz-light);
+    border-top: 4px solid var(--skiz-gold);
+}
+
+/* The card: gold bar on top, white background */
+.stats-card {
+    border-top: 5px solid var(--skiz-gold);
+    background: #ffffff;
+}
+
+/* One of the four items */
+.stat-item {
+    position: relative;
+}
+
+/* Round navy gradient circle with a gold icon and a soft gold ring */
+.stat-icon {
+    width: 60px;
+    height: 60px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, var(--skiz-navy), var(--skiz-royal));
+    color: var(--skiz-gold);
+    font-size: 1.6rem;
+    box-shadow: 0 0 0 5px rgba(217, 165, 20, .22);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    transition: background .25s, color .25s;
+}
+
+.stat-item:hover .stat-icon {
+    background: var(--skiz-gold);
+    color: var(--skiz-navy);
+}
+
+/* Big word: 100%, 4 Core, Global, Trusted - with a short gold line under it */
+.stat-big {
+    font-size: 1.7rem;
+    font-weight: 800;
+    line-height: 1.1;
+    color: var(--skiz-navy);
+}
+
+.stat-big::after {
+    content: "";
+    display: block;
+    width: 28px;
+    height: 3px;
+    border-radius: 2px;
+    background: var(--skiz-gold);
+    margin: .3rem 0;
+}
+
+/* Small text under it */
+.stat-small {
+    font-size: .92rem;
+    color: #5b6b80;
+}
+
+/* On small phones the text is centred, so centre the gold line under the big word too */
+@media (max-width: 575.98px) {
+    .stat-big::after {
+        margin-left: auto;
+        margin-right: auto;
+    }
+}
+
+/* Thin vertical line between the four items (laptops and desktops only) */
+@media (min-width: 992px) {
+    .stat-divider::after {
+        content: "";
+        position: absolute;
+        right: 0;
+        top: 22%;
+        height: 56%;
+        width: 1px;
+        background: #d5dcea;
+    }
+}
+
+/* ---------- 6. Business divisions: heading and cards ---------- */
+
+/* Short gold dash before the small label */
+.gold-dash {
+    width: 28px;
+    height: 4px;
+    border-radius: 2px;
+    background: var(--skiz-gold);
+}
+
+/* Paragraph under the big heading */
+.section-lead {
+    max-width: 560px;
+}
+
+/* Card: yellow (cream) shade, soft gold border, lifts when the mouse is over it */
+.project-card {
+    background: var(--skiz-cream);
+    border: 1px solid #F0DFA8;
+    border-radius: 1rem;
+    overflow: hidden;
+    transition: transform .25s, box-shadow .25s, border-color .25s;
+}
+
+.project-card:hover {
+    transform: translateY(-6px);
+    border-color: var(--skiz-gold);
+    box-shadow: 0 .75rem 1.5rem rgba(8, 43, 91, .15);
+}
+
+/* Card picture: every picture gets the same size, cropped to fit (no stretching) */
+.project-img {
+    display: block;
+    width: 100%;
+    height: 180px;
+    object-fit: cover;
+}
+
+/* Shown instead of a picture when the picture file is not added yet */
+.project-img-placeholder {
+    background: linear-gradient(135deg, var(--skiz-navy), var(--skiz-royal));
+}
+
+/* Gold number circle that overlaps the bottom edge of the picture */
+.project-num {
+    position: absolute;
+    left: 1rem;
+    bottom: -19px;
+    width: 38px;
+    height: 38px;
+    border-radius: 50%;
+    background: var(--skiz-gold);
+    color: var(--skiz-navy);
+    font-weight: 700;
+    border: 3px solid #fff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 2;
+}
+
+/* Round arrow button at the top right of the card text */
+.project-arrow {
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    background: var(--skiz-navy);
+    color: #fff;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    text-decoration: none;
+    transition: background .2s, color .2s;
+}
+
+.project-card:hover .project-arrow {
+    background: var(--skiz-gold);
+    color: var(--skiz-navy);
+}
+
+/* ---------- 7. Footer ---------- */
+.footer {
+    background: var(--skiz-navy);
+}
+
+.footer a {
+    color: rgba(255, 255, 255, .8);
+    text-decoration: none;
+}
+
+.footer a:hover {
+    color: var(--skiz-gold);
+}
+
+/* Small gold line under each footer heading */
+.footer-title::after {
+    content: "";
+    display: block;
+    width: 40px;
+    height: 3px;
+    background: var(--skiz-gold);
+    margin-top: .5rem;
+}
+
+/* Round social media buttons */
+.social-link {
+    width: 38px;
+    height: 38px;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, .1);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    transition: background .2s;
+}
+
+.footer a.social-link:hover {
+    background: var(--skiz-gold);
+    color: var(--skiz-navy);
+}
+
+/* Footer logo: 80px tall on phones, 100px on tablets and larger */
+.footer img {
+    height: 80px;
+    width: auto;
+    max-width: 100%;
+}
+
+@media (min-width: 768px) {
+    .footer img {
+        height: 100px;
+    }
+}
+
+/* ---------- 8. Inner pages: hero banner, cards, bands ---------- */
+
+/* HERO BANNER at the top of every inner page.
+   Right side = the picture. Left side = navy panel with a diagonal edge and a gold stripe. */
+.page-banner {
+    position: relative;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    min-height: clamp(440px, 60vh, 600px);
+    /* Default picture: the hero photo. A page can use its own picture (see page-banner.blade.php). */
+    background: var(--skiz-navy) url("../images/hero.png") center / cover no-repeat;
+}
+
+.page-banner::before,
+.page-banner::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+}
+
+/* Navy panel (laptops and desktops) */
+.page-banner::before {
+    background: rgba(8, 43, 91, .96);
+    clip-path: polygon(0 0, 56% 0, 47% 100%, 0 100%);
+}
+
+/* Gold stripe along the diagonal edge */
+.page-banner::after {
+    background: var(--skiz-gold);
+    clip-path: polygon(56% 0, 58.5% 0, 49.5% 100%, 47% 100%);
+}
+
+.page-banner>.container {
+    position: relative;
+    z-index: 2;
+}
+
+/* Tablets and phones: the text covers the whole picture, so use an even navy layer */
+@media (max-width: 991.98px) {
+    .page-banner::before {
+        clip-path: none;
+        background: rgba(8, 43, 91, .84);
+    }
+
+    .page-banner::after {
+        display: none;
+    }
+}
+
+/* Keeps the hero text inside the navy panel */
+.banner-text {
+    max-width: 520px;
+}
+
+/* On laptops and desktops the text must stay inside the navy panel */
+@media (min-width: 992px) {
+    .banner-text {
+        max-width: min(520px, 40vw);
+    }
+}
+
+.page-banner h1 {
+    font-size: clamp(2.2rem, 4vw, 3.6rem);
+    line-height: 1.1;
+    text-shadow: 0 1px 6px rgba(0, 0, 0, .35);
+}
+
+/* Breadcrumb: rounded pill with a home icon */
+.page-banner .breadcrumb {
+    display: inline-flex;
+    margin-bottom: 0;
+    padding: .4rem 1rem;
+    border: 1px solid rgba(255, 255, 255, .55);
+    border-radius: 50rem;
+    background: rgba(8, 43, 91, .45);
+    --bs-breadcrumb-divider-color: rgba(255, 255, 255, .6);
+    --bs-breadcrumb-item-active-color: var(--skiz-gold);
+}
+
+.page-banner .breadcrumb a {
+    color: #fff;
+    text-decoration: none;
+}
+
+.page-banner .breadcrumb a:hover {
+    color: var(--skiz-gold);
+}
+
+/* Gold border (used on the hero subtitle) */
+.border-gold {
+    border-color: var(--skiz-gold) !important;
+}
+
+/* Light grey band behind sections */
+.bg-soft {
+    background: var(--skiz-light);
+}
+
+/* Picture next to the introduction text, with a gold offset shadow */
+.about-img {
+    display: block;
+    width: 100%;
+    aspect-ratio: 4 / 3;
+    object-fit: cover;
+    border-radius: 1rem;
+    box-shadow: 10px 10px 0 var(--skiz-gold);
+}
+
+/* Yellow-shade info card with a gold top line; lifts when the mouse is over it */
+.card.about-card {
+    background: var(--skiz-cream);
+    border: 1px solid #F0DFA8;
+    border-top: 4px solid var(--skiz-gold);
+    border-radius: 1rem;
+    transition: transform .25s, box-shadow .25s;
+}
+
+.card.about-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 .75rem 1.5rem rgba(8, 43, 91, .15) !important;
+}
+
+/* Thin vertical line between items on a navy band (laptops and desktops only) */
+@media (min-width: 992px) {
+    .band-divider::after {
+        content: "";
+        position: absolute;
+        right: 0;
+        top: 20%;
+        height: 60%;
+        width: 1px;
+        background: rgba(255, 255, 255, .25);
+    }
+}
+
+/* Navy partner card at the bottom of inner pages */
+.cta-card {
+    border-top: 5px solid var(--skiz-gold);
+}
+
+/* ---------- 9. Floating WhatsApp button ---------- */
+.whatsapp-float {
+    position: fixed;
+    right: 1rem;
+    bottom: 1rem;
+    z-index: 1030;
+    width: 58px;
+    height: 58px;
+    border-radius: 50%;
+    background: #1FA855;
+    color: #fff;
+    font-size: 1.9rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-decoration: none;
+    box-shadow: 0 .5rem 1rem rgba(0, 0, 0, .25);
+    transition: transform .2s, background .2s;
+}
+
+.whatsapp-float:hover {
+    background: #178A45;
+    color: #fff;
+    transform: scale(1.08);
+}
+
+/* ---------- 10. Contact page ---------- */
+
+/* Anchors (#inquiry, #offer, #divisions) stop below the sticky menu, not under it */
+html {
+    scroll-padding-top: 90px;
+}
+
+/* Contact cards overlap the bottom of the hero */
+.pull-up {
+    position: relative;
+    z-index: 3;
+    margin-top: -3.5rem;
+}
+
+@media (max-width: 991.98px) {
+    .pull-up {
+        margin-top: -2rem;
+    }
+}
+
+/* White form card with a gold top line */
+.form-card {
+    border-top: 5px solid var(--skiz-gold) !important;
+}
+
+/* Gold number circle for the "How it works" steps */
+.step-num {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    background: var(--skiz-gold);
+    color: var(--skiz-navy);
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+}
+
+/* Form fields: gold focus ring (clear for keyboard users too) */
+.form-control:focus,
+.form-select:focus {
+    border-color: var(--skiz-gold);
+    box-shadow: 0 0 0 .25rem rgba(217, 165, 20, .25);
+}
