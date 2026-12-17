@@ -579,3 +579,14 @@ html {
     box-shadow: 0 0 0 .25rem rgba(217, 165, 20, .25);
 }
 
+/* ---------- 12. Text pages (Privacy, Terms) ---------- */
+
+/* A shorter hero for pages that are mostly text */
+.page-banner-compact {
+    min-height: 0;
+}
+
+.page-banner-compact>.container {
+    padding-top: 2.25rem !important;
+    padding-bottom: 2.25rem !important;
+}
